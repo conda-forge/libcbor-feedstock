@@ -3,11 +3,15 @@ About libcbor-feedstock
 
 Feedstock license: [BSD-3-Clause](https://github.com/conda-forge/libcbor-feedstock/blob/main/LICENSE.txt)
 
-Home: https://github.com/PJK/libcbor/
+Home: https://github.com/PJK/libcbor
 
 Package license: MIT
 
 Summary: CBOR protocol implementation for C
+
+Development: https://github.com/PJK/libcbor
+
+Documentation: https://libcbor.readthedocs.io/
 
 Current build status
 ====================
@@ -38,6 +42,13 @@ Current build status
               <td>
                 <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=13931&branchName=main">
                   <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/libcbor-feedstock?branchName=main&jobName=osx&configuration=osx%20osx_64_" alt="variant">
+                </a>
+              </td>
+            </tr><tr>
+              <td>osx_arm64</td>
+              <td>
+                <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=13931&branchName=main">
+                  <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/libcbor-feedstock?branchName=main&jobName=osx&configuration=osx%20osx_arm64_" alt="variant">
                 </a>
               </td>
             </tr>
