@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.15)
+project(libcbor_test LANGUAGES C)
+find_package(libcbor REQUIRED)
+add_executable(roundtrip roundtrip.c)
+target_link_libraries(roundtrip PRIVATE libcbor::libcbor)

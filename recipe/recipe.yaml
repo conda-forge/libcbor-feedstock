@@ -1,0 +1,88 @@
+schema_version: 1
+
+context:
+  version: "0.15.0"
+
+package:
+  name: libcbor
+  version: ${{ version }}
+
+source:
+  url: https://github.com/PJK/libcbor/archive/v${{ version }}.tar.gz
+  sha256: c94145d3c22e67cff9a3325dc036b4545a49a42231553995be4947d52cf2ef57
+
+build:
+  number: 0
+  dynamic_linking:
+    overlinking_behavior: error
+    overdepending_behavior: error
+
+requirements:
+  build:
+    - ${{ compiler('c') }}
+    - ${{ stdlib('c') }}
+    - cmake
+    - ninja
+  run_exports:
+    # The SOVERSION is major.minor and minor releases break the ABI
+    - ${{ pin_subpackage('libcbor', upper_bound='x.x') }}
+
+tests:
+  - script:
+      - if: unix
+        then:
+          - cmake -G Ninja -S test -B build ${CMAKE_ARGS} -DCMAKE_BUILD_TYPE=Release
+          - cmake --build build
+          - ./build/roundtrip
+          - test "$(pkg-config --modversion libcbor)" = "${{ version }}"
+        else:
+          - cmake -G Ninja -S test -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=%CONDA_PREFIX%\Library
+          - cmake --build build
+          - build\roundtrip.exe
+    files:
+      recipe:
+        - test/
+    requirements:
+      build:
+        - ${{ compiler('c') }}
+        - cmake
+        - ninja
+        - if: unix
+          then: pkg-config
+  - package_contents:
+      strict: true
+      lib:
+        - cbor
+      include:
+        - cbor.h
+        - cbor/cbor_export.h
+        - cbor/configuration.h
+      files:
+        # rattler-build ships the script test's sources here
+        - etc/conda/test-files/libcbor/**
+        - if: unix
+          then:
+            - lib/libcbor.*
+            - lib/pkgconfig/libcbor.pc
+            - lib/cmake/libcbor/*.cmake
+            - include/cbor.h
+            - include/cbor/**/*.h
+          else:
+            - Library/bin/cbor.dll
+            - Library/lib/cbor.lib
+            - Library/lib/pkgconfig/libcbor.pc
+            - Library/lib/cmake/libcbor/*.cmake
+            - Library/include/cbor.h
+            - Library/include/cbor/**/*.h
+
+about:
+  homepage: https://github.com/PJK/libcbor
+  repository: https://github.com/PJK/libcbor
+  documentation: https://libcbor.readthedocs.io/
+  license: MIT
+  license_file: LICENSE.md
+  summary: CBOR protocol implementation for C
+
+extra:
+  recipe-maintainers:
+    - chrisburr
